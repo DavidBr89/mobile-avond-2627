@@ -4,6 +4,7 @@ import "../globals.css";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import FavoritesProvider from "@/features/events/context/FavoritesProvider";
 import * as SplashScreen from "expo-splash-screen";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 
 import { useFonts } from "expo-font";
 import { useEffect } from "react";
@@ -33,18 +34,20 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <QueryClientProvider client={queryClient}>
-        {/* Stap 4: Provider wrappen rond uw app */}
-        <FavoritesProvider>
-          <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen
-              name="modal"
-              options={{ headerShown: false, presentation: "modal" }}
-            />
-          </Stack>
-        </FavoritesProvider>
-      </QueryClientProvider>
+      <KeyboardProvider>
+        <QueryClientProvider client={queryClient}>
+          {/* Stap 4: Provider wrappen rond uw app */}
+          <FavoritesProvider>
+            <Stack>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="modal"
+                options={{ headerShown: false, presentation: "modal" }}
+              />
+            </Stack>
+          </FavoritesProvider>
+        </QueryClientProvider>
+      </KeyboardProvider>
     </SafeAreaProvider>
   );
 }

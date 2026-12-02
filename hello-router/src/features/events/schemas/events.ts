@@ -31,3 +31,15 @@ export const tmResponseSchema = z.object({
 });
 
 type TMResponse = z.infer<typeof tmResponseSchema>;
+
+export const createEventSchema = z.object({
+  title: z.string().trim().min(2, "Minstens 2 karakters."),
+  email: z.email(),
+  capacityInput: z.coerce.number<string>(),
+  capacity: z.number().min(0).max(1000),
+  isPublic: z.boolean(),
+  category: z.enum(["sport", "music", "movie"]),
+});
+
+export type CreateEventInput = z.input<typeof createEventSchema>;
+export type CreateEventOutput = z.output<typeof createEventSchema>;

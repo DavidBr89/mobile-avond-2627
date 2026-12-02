@@ -49,6 +49,16 @@ const TabsLayout = () => {
         }}
       />
       <Tabs.Screen
+        name="mapTab"
+        options={{
+          headerShown: true,
+          title: "Map",
+          tabBarIcon: ({ color, size }) => (
+            <MaterialDesignIcons color={color} size={size} name="map-marker" />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{
           title: "Instellingen",
